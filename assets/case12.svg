@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Claude Codeによるポートフォリオサイト制作のサムネイル">
+  <defs>
+    <style>
+      .bg { fill: #F1F8FC; }
+      .ai { fill: #017cc8; }
+      .me { fill: #231815; }
+      .lineSoft { stroke: #017cc8; stroke-opacity: .35; stroke-width: 2; fill: none; }
+      .tEn { font-family: Poppins, system-ui, sans-serif; font-weight: 700; }
+      .tJp { font-family: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="600" height="400"/>
+
+  <text class="tEn ai" x="48" y="92" font-size="13" letter-spacing="2.4">AI</text>
+  <g>
+    <rect class="ai" x="48" y="104" width="92" height="44" rx="4" fill-opacity=".18"/>
+    <rect class="ai" x="156" y="104" width="92" height="44" rx="4" fill-opacity=".32"/>
+    <rect class="ai" x="264" y="104" width="92" height="44" rx="4" fill-opacity=".46"/>
+    <rect class="ai" x="372" y="104" width="92" height="44" rx="4" fill-opacity=".60"/>
+    <rect class="ai" x="480" y="104" width="72" height="44" rx="4" fill-opacity=".38"/>
+  </g>
+
+  <path class="lineSoft" d="M94 156 L94 196 M202 156 L202 196 M310 156 L310 196 M418 156 L418 196 M516 156 L516 196"/>
+
+  <g>
+    <rect class="me" x="48" y="204" width="92" height="44" rx="4" fill-opacity=".38"/>
+    <rect class="me" x="156" y="204" width="92" height="44" rx="4" fill-opacity=".32"/>
+    <rect class="me" x="264" y="204" width="92" height="44" rx="4" fill-opacity=".26"/>
+    <rect class="me" x="372" y="204" width="92" height="44" rx="4" fill-opacity=".14"/>
+    <rect class="me" x="480" y="204" width="72" height="44" rx="4" fill-opacity=".34"/>
+  </g>
+  <text class="tEn me" x="48" y="278" font-size="13" letter-spacing="2.4">ME</text>
+
+  <text class="tJp me" x="48" y="330" font-size="25">実装はAIに、</text>
+  <text class="tJp me" x="48" y="362" font-size="25">判断はデザイナーに。</text>
+</svg>

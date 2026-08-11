@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Claude Codeによるポートフォリオサイト制作 ／ Case Report — Portfolio</title>
+  <meta name="description" content="コーディング経験の浅いデザイナーが、実装をAI（Claude Code）に任せてポートフォリオサイトを自作したケースレポート。「AIっぽさをなくす」をテーマにした構成研究・ツール検証・実装ディレクションのプロセスを記載。" />
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="YAMATOYA Portfolio" />
+  <meta property="og:title" content="Claude Codeによるポートフォリオサイト制作 ／ Case Report — Portfolio" />
+  <meta property="og:description" content="コーディング経験の浅いデザイナーが、実装をAI（Claude Code）に任せてポートフォリオサイトを自作したケースレポート。「AIっぽさをなくす」をテーマにした構成研究・ツール検証・実装ディレクションのプロセスを記載。" />
+  <meta property="og:image" content="https://k1412018.github.io/portfolio/assets/ogp.png" />
+  <meta property="og:url" content="https://k1412018.github.io/portfolio/case-12.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a class="site-logo" href="index.html" aria-label="YAMATOYA Portfolio ホームへ">
+        <span class="site-logo__name">YAMATOYA</span>
+        <span class="site-logo__site">Portfolio</span>
+      </a>
+      <nav class="site-nav" aria-label="グローバルナビゲーション">
+        <a href="index.html">制作事例</a>
+        <a href="about.html">プロフィール</a>
+      </nav>
+      <button class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+        <span class="hamburger__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer__close" type="button" aria-label="メニューを閉じる">
+      <span class="drawer__close-text">Close</span>
+      <span class="drawer__close-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="drawer__nav" aria-label="モバイルナビゲーション">
+      <a href="index.html">制作事例</a>
+      <a href="about.html">プロフィール</a>
+    </nav>
+  </aside>
+
+  <section class="hero" aria-hidden="true">
+    <img class="hero__img" src="assets/mv12.svg" alt="Claude Codeで制作したポートフォリオサイトのメインビジュアル" />
+  </section>
+
+  <div class="case-layout">
+    <article class="case">
+      <h1 class="case-intro__title">Claude Codeによるポートフォリオサイト自作の記録。</h1>
+
+
+      <section class="section" id="overview">
+        <header class="section__head">
+          <h2 class="section__heading">概要</h2>
+        </header>
+        <p class="section__lead">現在ご覧いただいているこのポートフォリオサイトの制作事例です。HTMLの基本的な読み書きができる程度のデザイナーが、実装をAIコーディングツールに任せる形で、構成・デザイン・実装ディレクションのすべてを一人で行いました。
+デザイン面のテーマは「いかにAIっぽさをなくすか」。AIに実装を任せると、どこかで見たようなテンプレート的デザインになりがちです。そうならないよう、構成の研究からトーンの検証、細部の調整指示までをデザイナー側で設計・判断しながら制作を進めました。</p>
+        <div class="challenge-block">
+          <p class="challenge-block__label">課題</p>
+          <ul class="challenge-list">
+            <li>AIに実装を任せつつ、「AIが作ったようなデザイン」にならないようにする必要があった</li>
+            <li>単なる作品集ではなく、課題・チーム体制・制作時の思考が伝わるポートフォリオにする必要があった</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="approach">
+        <header class="section__head">
+          <h2 class="section__heading">取り組みのポイント</h2>
+        </header>
+
+        <ol class="points">
+          <li>
+            <h3 class="point__title">
+              <span class="point__num">Point 01</span>
+              <span>実績ページを研究した「伝わる構成」の設計</span>
+            </h3>
+            <p class="point__text">構成を作成するにあたり、制作会社の実績紹介ページを集めて研究しました。デザインの完成形だけを並べるのではなく、案件の課題、チーム体制、自分がどう携わり、何を考えて作ったのかが伝わることを重視。その結果、各事例を「課題 → 取り組みのポイント → 成果」の流れで語るケースレポート形式に行き着きました。</p>
+            <figure class="figure">
+              <img class="figure__img" src="assets/case12-point01.svg" alt="参考にした制作会社の実績ページの研究と、ケースレポート形式の構成設計" />
+              <figcaption class="figure__caption">実績ページの研究から導いた構成設計</figcaption>
+            </figure>
+          </li>
+          <li>
+            <h3 class="point__title">
+              <span class="point__num">Point 02</span>
+              <span>デザインAIツールを試しながらの制作フロー選定</span>
+            </h3>
+            <p class="point__text">制作の過程では、Google StitchやClaudeのデザイン生成、Figma MakeといったデザインAIツールを実際に使って比較検証しました。それぞれ一長一短がありましたが、生成結果をそのまま使うのではなく「デザイナーが意図を指示し、修正を重ねて詰めていける」ことを重視し、最終的にClaude Codeへ指示を出しながら修正していく進め方に落ち着きました。</p>
+            <figure class="figure">
+              <img class="figure__img" src="assets/case12-point02.png" alt="Google Stitch・Figma Makeなど検証したデザインAIツールの比較" />
+              <figcaption class="figure__caption">検証したデザインAIツールと選定の経緯</figcaption>
+            </figure>
+          </li>
+          <li>
+            <h3 class="point__title">
+              <span class="point__num">Point 03</span>
+              <span>「AIっぽさ」をなくすためのトーン検証と調整指示</span>
+            </h3>
+            <p class="point__text">AIが生成するデザインは、ありがちな配色や過剰な装飾など、どこか「AIっぽさ」が残りがちです。初めは、どこをどう直せば解決するのかを言語化するのに苦労しました。魔法のように一言で変えようとするのではなく、色数を絞る、フォントサイズや余白をピクセル単位で調整するなど、具体的な指示を細かく積み重ねていきました。その結果、経歴書として読みやすいクリーンなトーンに整えることができました。</p>
+            <!-- 画像用意後にこのコメントを外すと図版が復活します（case12-point03-1.png / case12-point03-2.png）
+            <div class="figure-grid">
+              <figure class="figure">
+                <img class="figure__img" src="assets/case12-point03-1.png" alt="検証のために実装した和風・明朝体ベースのデザイン案" />
+                <figcaption class="figure__caption">検証した和風トーン案（不採用）</figcaption>
+              </figure>
+              <figure class="figure">
+                <img class="figure__img" src="assets/case12-point03-2.png" alt="読みやすさを優先して採用したクリーンなデザイン" />
+                <figcaption class="figure__caption">採用した現行トーン</figcaption>
+              </figure>
+            </div>
+            -->
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="result">
+        <header class="section__head">
+          <h2 class="section__heading">成果</h2>
+        </header>
+        <p class="section__lead">成果物は、いまご覧いただいているこのサイトそのものです。コーディングを専門としないデザイナーでも、構成の研究・トーンの判断・調整指示をデザイナー側が握ることで、「AIっぽさ」を感じさせない12事例分のサイトを一人で構築・運用できることを実証しました。ディレクション経験がAI活用にそのまま転用できるという実感は、今後の制作ワークフロー設計にも活かしています。</p>
+      </section>
+
+      <section class="section" id="output">
+        <header class="section__head">
+          <h2 class="section__heading">アウトプット</h2>
+        </header>
+
+        <p class="section__lead">本サイト（ポートフォリオサイト全体）が、この案件の成果物です。トップの<a href="index.html">制作事例一覧</a>と各ケースレポート、<a href="about.html">プロフィール</a>ページをご覧ください。</p>
+        <!-- 画像用意後にこのコメントを外すと図版が復活します（case12-output01.png）
+        <div class="output-stack">
+          <figure class="figure">
+            <img class="figure__img" src="assets/case12-output01.png" alt="完成したポートフォリオサイトの画面一覧" />
+            <figcaption class="figure__caption">ポートフォリオサイト（本サイト）</figcaption>
+          </figure>
+        </div>
+        -->
+      </section>
+    </article>
+  </div>
+
+  <nav class="case-nav" aria-label="制作事例ナビゲーション">
+    <a class="case-nav__btn" href="case-11.html">← Prev</a>
+    <a class="case-nav__btn case-nav__btn--center" href="index.html">All Works</a>
+  </nav>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer__inner">
+      <div class="site-logo">
+        <span class="site-logo__name">YAMATOYA</span>
+        <span class="site-logo__site">Portfolio</span>
+      </div>
+      <small>© 2026 YAMATOYA. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="assets/scripts.js" defer></script>
+</body>
+</html>

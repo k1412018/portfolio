@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Claude Codeによるポートフォリオサイト制作のメインビジュアル">
+  <defs>
+    <style>
+      .bg { fill: #F1F8FC; }
+      .ai { fill: #017cc8; }
+      .me { fill: #231815; }
+      .mute { fill: #5a6470; }
+      .lineSoft { stroke: #017cc8; stroke-opacity: .3; stroke-width: 1.5; fill: none; }
+      .tEn { font-family: Poppins, system-ui, sans-serif; }
+      .tJp { font-family: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="500"/>
+
+  <text class="tEn ai" x="96" y="104" font-size="14" font-weight="700" letter-spacing="3">PORTFOLIO SITE — SELF-PRODUCED</text>
+  <text class="tJp me" x="96" y="164" font-size="40" font-weight="700">実装はAIに、判断はデザイナーに。</text>
+  <text class="tJp mute" x="96" y="206" font-size="17" font-weight="500">Claude Codeを使った、ポートフォリオサイト自作の記録</text>
+
+  <!-- AIレーン -->
+  <g>
+    <text class="tEn ai" x="96" y="276" font-size="11" font-weight="700" letter-spacing="2">AI</text>
+    <rect class="ai" x="152" y="262" width="180" height="34" rx="4" fill-opacity=".16"/>
+    <rect class="ai" x="344" y="262" width="180" height="34" rx="4" fill-opacity=".28"/>
+    <rect class="ai" x="536" y="262" width="180" height="34" rx="4" fill-opacity=".40"/>
+    <rect class="ai" x="728" y="262" width="180" height="34" rx="4" fill-opacity=".52"/>
+    <rect class="ai" x="920" y="262" width="180" height="34" rx="4" fill-opacity=".34"/>
+  </g>
+
+  <path class="lineSoft" d="M242 300 L242 336 M434 300 L434 336 M626 300 L626 336 M818 300 L818 336 M1010 300 L1010 336"/>
+
+  <!-- 自分レーン -->
+  <g>
+    <rect class="me" x="152" y="342" width="180" height="34" rx="4" fill-opacity=".34"/>
+    <rect class="me" x="344" y="342" width="180" height="34" rx="4" fill-opacity=".30"/>
+    <rect class="me" x="536" y="342" width="180" height="34" rx="4" fill-opacity=".24"/>
+    <rect class="me" x="728" y="342" width="180" height="34" rx="4" fill-opacity=".14"/>
+    <rect class="me" x="920" y="342" width="180" height="34" rx="4" fill-opacity=".32"/>
+    <text class="tEn me" x="96" y="364" font-size="11" font-weight="700" letter-spacing="2">ME</text>
+  </g>
+
+  <g class="tJp mute" font-size="13" font-weight="500" text-anchor="middle">
+    <text x="242" y="410">構成の研究・設計</text>
+    <text x="434" y="410">ツール比較・検証</text>
+    <text x="626" y="410">トーンの採否判断</text>
+    <text x="818" y="410">実装</text>
+    <text x="1010" y="410">品質・細部の調整</text>
+  </g>
+</svg>

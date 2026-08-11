@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>楽天市場トップページ刷新 ／ Case Report — Portfolio</title>
+  <meta name="description" content="日本最大級の工具専門店、楽天市場店舗のトップページリニューアル。楽天仕様変更下でのプロジェクト推進事例。" />
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="YAMATOYA Portfolio" />
+  <meta property="og:title" content="楽天市場トップページ刷新 ／ Case Report — Portfolio" />
+  <meta property="og:description" content="日本最大級の工具専門店、楽天市場店舗のトップページリニューアル。楽天仕様変更下でのプロジェクト推進事例。" />
+  <meta property="og:image" content="https://k1412018.github.io/portfolio/assets/ogp.png" />
+  <meta property="og:url" content="https://k1412018.github.io/portfolio/case-03.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a class="site-logo" href="index.html" aria-label="YAMATOYA Portfolio ホームへ">
+        <span class="site-logo__name">YAMATOYA</span>
+        <span class="site-logo__site">Portfolio</span>
+      </a>
+      <nav class="site-nav" aria-label="グローバルナビゲーション">
+        <a href="index.html">制作事例</a>
+        <a href="about.html">プロフィール</a>
+      </nav>
+      <button class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+        <span class="hamburger__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer__close" type="button" aria-label="メニューを閉じる">
+      <span class="drawer__close-text">Close</span>
+      <span class="drawer__close-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="drawer__nav" aria-label="モバイルナビゲーション">
+      <a href="index.html">制作事例</a>
+      <a href="about.html">プロフィール</a>
+    </nav>
+  </aside>
+
+  <section class="hero" aria-hidden="true">
+    <img class="hero__img" src="assets/mv03.png" alt="楽天市場店舗トップページ刷新のデザインカンプ一覧" />
+  </section>
+
+  <div class="case-layout">
+    <article class="case">
+      <h1 class="case-intro__title">日本最大級の工具専門店。楽天市場の仕様変更下で進めた、トップページ刷新。</h1>
+      <dl class="info-table">
+        <div class="info-table__row"><dt class="info-table__key">業種</dt><dd class="info-table__value">小売・EC</dd></div>
+        <div class="info-table__row"><dt class="info-table__key">制作期間</dt><dd class="info-table__value">1ヶ月</dd></div>
+        <div class="info-table__row"><dt class="info-table__key">担当領域</dt><dd class="info-table__value">進行管理 ／ 構成 ／ デザイン（サイト・バナー）</dd></div>
+        <div class="info-table__row"><dt class="info-table__key">チーム構成</dt><dd class="info-table__value">WEB統括プロデューサー1名 ／ ディレクター・デザイナー1名（担当） ／ プログラマ1名 ／ コーダー1名</dd></div>
+        <div class="info-table__row"><dt class="info-table__key">使用ツール</dt><dd class="info-table__value">Figma ／ Photoshop ／ Illustrator</dd></div>
+      </dl>
+
+      <section class="section" id="overview">
+        <header class="section__head">
+          <h2 class="section__heading">案件概要</h2>
+        </header>
+        <p class="section__lead">日本最大級の工具専門店が運営する楽天市場店舗のトップページリニューアル案件。楽天市場の仕様変更によるAPI提供終了など複数の制約条件があるなか、事前打ち合わせでリスクと対応方針を共有し、クライアントとの密な連携でプロジェクトを遂行しました。</p>
+        <div class="challenge-block">
+          <p class="challenge-block__label">課題</p>
+          <ul class="challenge-list">
+            <li>楽天市場の仕様変更により、スマートフォン版のカスタマイズが制限される状況だった</li>
+            <li>限られた料金プラン内で実現可能な改善策をクライアントへ提案する必要があった</li>
+            <li>管理画面で更新する範囲とAPIで動的に更新する範囲を分け、運用後の更新負荷も最小化する必要があった</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="approach">
+        <header class="section__head">
+          <h2 class="section__heading">取り組みのポイント</h2>
+        </header>
+
+        <ol class="points">
+          <li>
+            <h3 class="point__title">
+              <span class="point__num">Point 01</span>
+              <span>管理画面の調査から始める、更新範囲の棲み分け</span>
+            </h3>
+            <p class="point__text">
+              着手時はクライアント自身も管理画面のどこをどのように更新できるかが不明瞭で、表示崩れやリンク切れの原因も特定できていない状態でした。まずは管理画面を確認し、マニュアルの読み込みと実際の操作を通じて更新方法をひとつずつ調査。「自由にカスタマイズできる箇所／APIで動的に出力される箇所／料金プランのアップで調整可能な箇所」に棲み分けたうえで、今回のリニューアルでどこまで改善できるかをクライアントとすり合わせながら進めました。
+            </p>
+            <figure class="figure">
+              <img class="figure__img" src="assets/case03-point01.png" alt="既存サイトの管理画面と更新可能範囲を矢印で整理した調査資料" />
+              <figcaption class="figure__caption">管理画面の更新範囲調査</figcaption>
+            </figure>
+          </li>
+          <li>
+            <h3 class="point__title">
+              <span class="point__num">Point 02</span>
+              <span>更新方法をワイヤー段階でコーダーと連携</span>
+            </h3>
+            <p class="point__text">
+              管理画面から更新可能な範囲と、APIで動的に更新する範囲をワイヤーフレーム段階でコーダーと連携。慎重にすり合わせたうえで提案するワイヤーフレームの骨子を固め、運用後の更新負荷も見据えた設計に落とし込みました。
+            </p>
+            <figure class="figure">
+              <img class="figure__img" src="assets/case03-point02.png" alt="トップページワイヤーフレームに更新方法を注記した設計資料" />
+              <figcaption class="figure__caption">更新方法を反映したワイヤーフレーム</figcaption>
+            </figure>
+          </li>
+          <li>
+            <h3 class="point__title">
+              <span class="point__num">Point 03</span>
+              <span>「強み」を起点に組み立てた、回遊しやすいトップ構成</span>
+            </h3>
+            <p class="point__text">
+              洗い出した課題をもとに、このショップの強みである「高評価の口コミ（評価4.92）」「買取・販売実績10万件」「西日本最大級・9店舗展開」といった信頼材料を、ファーストビューから上部にかけて集約しました。あわせて、カテゴリ・メーカーからの検索導線を既存より目立つ位置に大きく配置し、マキタなどの売れ筋ブランドへ自然に回遊できる構成に再設計。お客様の声や特集バナーでも強みを多面的に見せることで、「安心して買い物できる店」という印象と、商品への到達しやすさを両立させました。
+            </p>
+            <figure class="figure">
+              <img class="figure__img" src="assets/case03-point03.png" alt="刷新後トップページの改善ポイントを番号で示したワイヤーフレーム" />
+              <figcaption class="figure__caption">課題分析から導いた構成案</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="result">
+        <header class="section__head">
+          <h2 class="section__heading">成果</h2>
+        </header>
+        <p class="section__lead">更新方法がわからずリンク切れも残る状態からのスタートでしたが、リニューアルを機に先方社内の情報更新体制が整い、お喜びの声をいただきました。楽天市場の特性上、購入は商品ページ経由が中心でトップページ自体の閲覧数は多くありません。それでも、最新情報や高評価の口コミ、東証上場企業による運営といった権威性を掲載できたことで、今後も楽天で商品を販売していくためのブランディングの土台を整えられた案件です。</p>
+      </section>
+
+      <section class="section" id="output">
+        <header class="section__head">
+          <h2 class="section__heading">アウトプット</h2>
+        </header>
+
+        <div class="output-stack">
+          <figure class="figure">
+            <img class="figure__img" src="assets/case03-output01.png" alt="刷新後の楽天市場トップページのファーストビュー" />
+            <figcaption class="figure__caption">楽天市場トップページ ／ ファーストビュー</figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <nav class="case-nav" aria-label="制作事例ナビゲーション">
+    <a class="case-nav__btn" href="case-02.html">← Prev</a>
+    <a class="case-nav__btn case-nav__btn--center" href="index.html">All Works</a>
+    <a class="case-nav__btn" href="case-04.html">Next →</a>
+  </nav>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer__inner">
+      <div class="site-logo">
+        <span class="site-logo__name">YAMATOYA</span>
+        <span class="site-logo__site">Portfolio</span>
+      </div>
+      <small>© 2026 YAMATOYA. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="assets/scripts.js" defer></script>
+</body>
+</html>
