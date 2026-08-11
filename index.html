@@ -182,6 +182,59 @@
       font-size: 16px;
     }
 
+    /* ---------- AI活用（noteへの外部導線） ---------- */
+    .ai-note {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+    .ai-note__inner {
+      background: var(--surface-blue);
+      border: 1px solid #dceaf4;
+      border-radius: var(--radius);
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .ai-note__body { flex: 1 1 460px; }
+    .ai-note__label {
+      font-family: var(--font-en);
+      font-size: 13px; font-weight: 700; letter-spacing: 0.18em;
+      color: var(--primary); text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+    .ai-note__title {
+      font-size: 26px; font-weight: 700; line-height: 1.5;
+      letter-spacing: 0.03em;
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+    .ai-note__lead {
+      font-size: 16px; line-height: 1.9;
+      color: var(--text);
+      margin: 0;
+    }
+    .ai-note__btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      font-size: 15px; font-weight: 600; letter-spacing: 0.04em;
+      color: #fff;
+      background: var(--primary);
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .ai-note__btn:hover {
+      color: #fff;
+      background: var(--primary-deep);
+    }
+    .ai-note__btn:active { transform: scale(0.98); }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 1024px) {
       .works-list { grid-template-columns: repeat(2, 1fr); }
@@ -198,6 +251,12 @@
       .works__filter-btn { font-size: 13px; padding: 6px 14px; }
 
       .works-list { grid-template-columns: 1fr; gap: 32px; }
+
+      .ai-note { padding: 0 20px 80px; }
+      .ai-note__inner { padding: 32px 24px; gap: 28px; }
+      .ai-note__title { font-size: 21px; }
+      .ai-note__lead { font-size: 15px; }
+      .ai-note__btn { width: 100%; justify-content: center; padding: 14px 24px; }
     }
   </style>
 </head>
@@ -241,8 +300,8 @@
     <section class="works" aria-label="制作事例一覧">
       <div class="works__head">
         <p class="works__count" aria-live="polite">
-          <span class="works__count-num" id="worksCount">11</span>
-          <span> / 11 件</span>
+          <span class="works__count-num" id="worksCount">10</span>
+          <span> / 10 件</span>
         </p>
         <div class="works__filter" role="group" aria-label="タグで絞り込み">
           <button type="button" class="works__filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
@@ -343,18 +402,23 @@
             <p class="work-card__sub">IT・Webサービス ／ 代理店募集LP</p>
           </a>
         </li>
-        <li class="work-card" data-tags="新規制作">
-          <a href="case-12.html" class="work-card__link">
-            <div class="work-card__thumb">
-              <img src="assets/case12.svg" alt="Claude Codeで制作したポートフォリオサイトのサムネイル" />
-            </div>
-            <p class="work-card__title">Claude Codeによるポートフォリオサイト制作</p>
-            <p class="work-card__sub">自主制作 ／ AI活用・実装ディレクション</p>
-          </a>
-        </li>
       </ul>
 
       <p class="works__empty" id="worksEmpty" hidden>該当する制作事例はありません。</p>
+    </section>
+
+    <!-- 生成AI活用（note記事への導線） -->
+    <section class="ai-note" aria-labelledby="aiNoteHeading">
+      <div class="ai-note__inner">
+        <div class="ai-note__body">
+          <p class="ai-note__label">AI Workflow</p>
+          <h2 class="ai-note__title" id="aiNoteHeading">生成AIを取り入れた制作の記録</h2>
+          <p class="ai-note__lead">画像生成・図版・スライド作成に、Gemini／Claude／NotebookLMをどう組み込んだかをnoteにまとめています。それぞれ、意図・やったこと・気づき・実務での使いどころを記載しています。</p>
+        </div>
+        <a class="ai-note__btn" href="https://note.com/k1412018/n/n9bb4e9a97ebd" target="_blank" rel="noopener noreferrer">
+          noteで作例を見る
+        </a>
+      </div>
     </section>
   </main>
 
