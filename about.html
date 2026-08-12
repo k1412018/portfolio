@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="common.css?v=202608121441" />
 
   <style>
     /* =========================================================
@@ -132,6 +132,10 @@
       color: var(--text);
     }
 
+    /* note記事への導線カード（.note-cta）は common.css に共通化。
+       ここでは本文からの距離だけ持つ。 */
+    .note-cta { margin-top: 48px; }
+
     /* ---------- Social Links ---------- */
     .social-links {
       display: flex;
@@ -180,6 +184,8 @@
         font-size: 15px;
       }
 
+      .note-cta { margin-top: 32px; }  /* 中身の縦積みは common.css 側 */
+
       .social-links { gap: 12px; }
       .social-links__btn { width: 140px; padding: 12px 0; font-size: 14px; }
     }
@@ -224,6 +230,20 @@
           <p>旅館の仲居として接客業からキャリアをスタート。コロナ禍をきっかけに独学でWeb制作を学び、制作物や学んだことをSNSで発信していたところ、それを見た制作会社からスカウトを受け、HTMLコーダーとして入社しました。その後、デザイン・ディレクションへと担当領域を広げ、医療・採用・EC・観光など幅広い業種のプロジェクトで、ヒアリングから情報設計・デザイン・進行管理までを担当してきました。</p>
           <p>現在はClaude Codeなどの生成AIを実際の制作に取り入れ、作業の効率化や新しい制作方法を試しています。「これは自分の仕事ではない」と線を引かず、必要な役割には自分から踏み込む姿勢を大切にしています。</p>
         </div>
+
+        <!-- note記事への導線（カード全体が1つのリンク） -->
+        <a class="note-cta" href="https://note.com/k1412018/n/n16b3b297b57d" target="_blank" rel="noopener noreferrer">
+          <figure class="note-cta__thumb">
+            <img src="assets/note-about.png" alt="" width="1280" height="670" loading="lazy" decoding="async" />
+          </figure>
+          <div class="note-cta__body">
+            <p class="note-cta__title">これまでのキャリアについて</p>
+            <p class="note-cta__lead">旅館の仲居からWeb制作へ。何を学び、何を考えて今に至るのかを、一問一答よりも詳しくnoteに書いています。</p>
+            <span class="note-cta__more">
+              <span class="note-cta__more-text">noteで読む<span class="u-visually-hidden">（外部サイト・新しいタブで開きます）</span></span>
+            </span>
+          </div>
+        </a>
       </section>
 
       <!-- 一問一答 -->
@@ -263,6 +283,8 @@
         </div>
       </section>
 
+ 
+
       <!-- SNS導線 -->
       <section class="section" aria-labelledby="socialHeading">
         <header class="section__head">
@@ -279,14 +301,10 @@
 
   <footer class="site-footer" role="contentinfo">
     <div class="site-footer__inner">
-      <div class="site-logo">
-        <span class="site-logo__name">YAMATOYA</span>
-        <span class="site-logo__site">Portfolio</span>
-      </div>
       <small>© 2026 YAMATOYA. All rights reserved.</small>
     </div>
   </footer>
 
-  <script src="assets/scripts.js" defer></script>
+  <script src="assets/scripts.js?v=202608121441" defer></script>
 </body>
 </html>

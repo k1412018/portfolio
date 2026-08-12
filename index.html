@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="common.css?v=202608121441" />
 
   <style>
     /* =========================================================
@@ -89,10 +89,12 @@
       cursor: pointer;
       transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s ease;
     }
+    /* 選択中が黒ベタなので、ホバーもモノクロで統一する。
+       青は本文リンクとnote導線に取っておく */
     .works__filter-btn:hover {
-      color: var(--primary-deep);
-      border-color: var(--primary);
-      background: var(--surface-blue);
+      color: var(--text);
+      border-color: var(--border-dotted);
+      background: var(--surface-soft);
     }
     .works__filter-btn:active { transform: scale(0.96); }
     .works__filter-btn.is-active {
@@ -182,58 +184,15 @@
       font-size: 16px;
     }
 
-    /* ---------- AI活用（noteへの外部導線） ---------- */
+    /* ---------- AI活用（noteへの外部導線） ----------
+       カード本体（.note-cta）は common.css に共通化。ここは配置の外枠だけ。 */
     .ai-note {
-      max-width: var(--max-wide);
+      /* 制作事例（--max-wide）より狭くする。カード実寸を1000pxにするため
+         左右padding 32px × 2 を足した値を上限にしている */
+      max-width: 1064px;
       margin: 0 auto;
       padding: 0 32px 120px;
     }
-    .ai-note__inner {
-      background: var(--surface-blue);
-      border: 1px solid #dceaf4;
-      border-radius: var(--radius);
-      padding: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 40px;
-      flex-wrap: wrap;
-    }
-    .ai-note__body { flex: 1 1 460px; }
-    .ai-note__label {
-      font-family: var(--font-en);
-      font-size: 13px; font-weight: 700; letter-spacing: 0.18em;
-      color: var(--primary); text-transform: uppercase;
-      margin: 0 0 12px;
-    }
-    .ai-note__title {
-      font-size: 26px; font-weight: 700; line-height: 1.5;
-      letter-spacing: 0.03em;
-      margin: 0 0 16px;
-      color: var(--text);
-    }
-    .ai-note__lead {
-      font-size: 16px; line-height: 1.9;
-      color: var(--text);
-      margin: 0;
-    }
-    .ai-note__btn {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 16px 32px;
-      font-size: 15px; font-weight: 600; letter-spacing: 0.04em;
-      color: #fff;
-      background: var(--primary);
-      border-radius: var(--radius-pill);
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-    .ai-note__btn:hover {
-      color: #fff;
-      background: var(--primary-deep);
-    }
-    .ai-note__btn:active { transform: scale(0.98); }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 1024px) {
@@ -253,10 +212,6 @@
       .works-list { grid-template-columns: 1fr; gap: 32px; }
 
       .ai-note { padding: 0 20px 80px; }
-      .ai-note__inner { padding: 32px 24px; gap: 28px; }
-      .ai-note__title { font-size: 21px; }
-      .ai-note__lead { font-size: 15px; }
-      .ai-note__btn { width: 100%; justify-content: center; padding: 14px 24px; }
     }
   </style>
 </head>
@@ -409,29 +364,27 @@
 
     <!-- 生成AI活用（note記事への導線） -->
     <section class="ai-note" aria-labelledby="aiNoteHeading">
-      <div class="ai-note__inner">
-        <div class="ai-note__body">
-          <p class="ai-note__label">AI Workflow</p>
-          <h2 class="ai-note__title" id="aiNoteHeading">生成AIを取り入れた制作の記録</h2>
-          <p class="ai-note__lead">画像生成・図版・スライド作成に、Gemini／Claude／NotebookLMをどう組み込んだかをnoteにまとめています。それぞれ、意図・やったこと・気づき・実務での使いどころを記載しています。</p>
+      <a class="note-cta" href="https://note.com/k1412018/n/n9bb4e9a97ebd" target="_blank" rel="noopener noreferrer">
+        <figure class="note-cta__thumb">
+          <img src="assets/note-ai.png" alt="" width="1280" height="670" loading="lazy" decoding="async" />
+        </figure>
+        <div class="note-cta__body">
+          <h2 class="note-cta__title" id="aiNoteHeading">生成AIを取り入れた制作の記録</h2>
+          <p class="note-cta__lead">画像生成・図版・スライド作成に、Gemini／Claude／NotebookLMをどう組み込んだかをnoteにまとめています。それぞれ、意図・やったこと・気づき・実務での使いどころを記載しています。</p>
+          <span class="note-cta__more">
+            <span class="note-cta__more-text">noteで作例を見る<span class="u-visually-hidden">（外部サイト・新しいタブで開きます）</span></span>
+          </span>
         </div>
-        <a class="ai-note__btn" href="https://note.com/k1412018/n/n9bb4e9a97ebd" target="_blank" rel="noopener noreferrer">
-          noteで作例を見る
-        </a>
-      </div>
+      </a>
     </section>
   </main>
 
   <footer class="site-footer" role="contentinfo">
     <div class="site-footer__inner">
-      <div class="site-logo">
-        <span class="site-logo__name">YAMATOYA</span>
-        <span class="site-logo__site">Portfolio</span>
-      </div>
       <small>© 2026 YAMATOYA. All rights reserved.</small>
     </div>
   </footer>
 
-  <script src="assets/scripts.js" defer></script>
+  <script src="assets/scripts.js?v=202608121441" defer></script>
 </body>
 </html>

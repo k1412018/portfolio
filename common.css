@@ -10,8 +10,8 @@
 
 /* ---------- Design Tokens ---------- */
 :root {
-  --primary: #017cc8;
-  --primary-deep: #0066a8;
+  --primary: #0072ba;      /* 白文字 5.10:1 ／ 白背景の文字 5.10:1 ／ surface-blue上 4.76:1 */
+  --primary-deep: #0066a8; /* hover用。白文字 6.06:1 */
   --secondary: #D1BEBF;
   --accent: #BB2746;
   --text: #231815;
@@ -20,6 +20,7 @@
   --surface: #E9E9E9;
   --surface-soft: #F4F4F4;
   --surface-blue: #F1F8FC;
+  --surface-faint: rgb(250, 250, 252); /* note導線カードの地色 */
   --link: #0693e3;
 
   --border-soft: var(--surface);
@@ -62,9 +63,8 @@ a:hover { color: var(--primary-deep); }
 
 /* ---------- Header ---------- */
 .site-header {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(255,255,255,0.94);
-  backdrop-filter: blur(8px);
+  /* 追従なし。コンテンツが下をくぐらないので半透明＋blurも不要 */
+  background: var(--bg);
   border-bottom: 1px solid var(--surface);
 }
 .site-header__inner {
@@ -96,7 +96,8 @@ a:hover { color: var(--primary-deep); }
   font-size: 16px; font-weight: 500; letter-spacing: 0.06em;
   color: var(--text);
 }
-/* ホバーで左から伸びる下線。現在ページは常時表示（現在地の手がかりを兼ねる） */
+/* ホバーで左から伸びる下線。現在ページは下線を出さない
+   （ヘッダーのborder-bottomと近接して二重線に見えるため、現在地は文字色で示す） */
 .site-nav a::after {
   content: "";
   position: absolute; left: 0; right: 0; bottom: -6px;
@@ -107,8 +108,7 @@ a:hover { color: var(--primary-deep); }
   transform-origin: left;
   transition: transform 0.25s ease;
 }
-.site-nav a:hover::after,
-.site-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.site-nav a:hover::after { transform: scaleX(1); }
 .site-nav a[aria-current="page"] { color: var(--primary-deep); }
 .site-nav a:hover { color: var(--primary-deep); }
 
@@ -183,15 +183,15 @@ a:hover { color: var(--primary-deep); }
 }
 
 /* ---------- Footer ---------- */
+/* コピーライトのみ・中央揃え。線を増やさないため罫線は引かない */
 .site-footer {
   background: transparent;
-  border-top: 1px solid var(--surface);
 }
 .site-footer__inner {
   max-width: var(--max-wide);
   margin: 0 auto;
   padding: 48px 32px;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  text-align: center;
 }
 .site-footer small {
   font-family: var(--font-en);
@@ -199,12 +199,106 @@ a:hover { color: var(--primary-deep); }
   color: var(--text-mute);
 }
 
+/* ---------- note記事への外部導線（カード全体が1つのリンク）----------
+   index.html / about.html で共用。配置と外側の余白だけ各ページ側で持つ。
+   ------------------------------------------------------------------ */
+.note-cta {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 32px;
+  /* 通常は地色で領域を示す。ホバーで地色が引き、代わりに罫線が出る。
+     枠は透明で確保しておく（none だとホバー時に1pxぶん寸法が動く） */
+  background: var(--surface-faint);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--text);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.note-cta:hover {
+  color: var(--text);          /* a:hover の --primary-deep を打ち消す */
+  background: transparent;
+  border-color: var(--border-soft);
+}
+
+.note-cta__thumb {
+  flex: 0 0 clamp(240px, 26%, 340px);
+  margin: 0;
+  border: 1px solid rgba(0, 0, 0, 0.06);  /* サムネの地色が明るいので輪郭を出す */
+  border-radius: 8px;
+  overflow: hidden;
+  line-height: 0;
+}
+.note-cta__thumb img {
+  width: 100%;
+  height: auto;                /* height属性を打ち消す。無いと aspect-ratio が効かない */
+  aspect-ratio: 1280 / 670;
+  object-fit: cover;
+}
+
+.note-cta__body { flex: 1 1 auto; min-width: 0; }
+.note-cta__title {
+  font-size: 20px; font-weight: 700; line-height: 1.6;
+  letter-spacing: 0.04em;
+  margin: 0 0 10px;
+}
+.note-cta__lead {
+  font-size: 15px; line-height: 1.85;
+  margin: 0;
+}
+
+/* 「noteで読む →」は本文の直下・右揃え */
+.note-cta__more {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--primary);
+  transition: color 0.2s ease;
+}
+.note-cta__more::after {
+  content: "→";
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+.note-cta:hover .note-cta__more { color: var(--primary-deep); }
+.note-cta:hover .note-cta__more::after { transform: translateX(4px); }
+/* 下線はテキストだけに。矢印まで引くと線が矢印を貫通する */
+.note-cta:hover .note-cta__more-text,
+.note-cta:focus-visible .note-cta__more-text {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Utility ---------- */
+/* 読み上げ専用テキスト */
+.u-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---------- Responsive（外殻の共通分のみ）---------- */
 @media (max-width: 768px) {
   .site-header__inner { padding: 16px 20px; }
   .site-nav { display: none; }
   .hamburger { display: inline-flex; }
-  .site-footer__inner { padding: 32px 20px; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .site-footer__inner { padding: 32px 20px; }
+
+  .note-cta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    gap: 18px;
+  }
+  .note-cta__thumb { flex: 0 0 auto; }
+  .note-cta__title { font-size: 18px; }
+  .note-cta__lead { font-size: 14px; }
 }
 
 /* ---------- Motion 低減（OS設定を尊重）---------- */
@@ -215,4 +309,6 @@ a:hover { color: var(--primary-deep); }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  /* 上はtransitionを止めるだけなので、移動そのものも打ち消す */
+  .note-cta:hover .note-cta__more::after { transform: none; }
 }
