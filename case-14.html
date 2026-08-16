@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>販促・プロモーション用クリエイティブ一覧 ／ Case Report — Portfolio</title>
+  <meta name="description" content="広告代理店を経由して担当した、販促・プロモーション用クリエイティブのまとめ。通信・IT、アパレル、小売、リユースなど幅広い業種のLP・バナー・LINEリッチメニュー・動画広告用サムネイルを掲載。" />
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="YAMATOYA Portfolio" />
+  <meta property="og:title" content="販促・プロモーション用クリエイティブ一覧 ／ Case Report — Portfolio" />
+  <meta property="og:description" content="広告代理店を経由して担当した、販促・プロモーション用クリエイティブのまとめ。通信・IT、アパレル、小売、リユースなど幅広い業種のLP・バナー・LINEリッチメニュー・動画広告用サムネイルを掲載。" />
+  <meta property="og:image" content="https://k1412018.github.io/portfolio/assets/ogp.png" />
+  <meta property="og:url" content="https://k1412018.github.io/portfolio/case-14.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="common.css?v=202608161049" />
+  <link rel="stylesheet" href="case.css?v=202608161049" />
+
+  <style>
+    .case-lead {
+      font-size: 17px; line-height: 1.95;
+      color: var(--text);
+      margin: 72px 0 56px;
+    }
+
+    /* ---------- LP一覧（クリックで全体をモーダル表示） ---------- */
+    .lp-grid {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 24px;
+    }
+    .lp-card {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      text-align: left;
+      background: none;
+      border: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    .lp-card__thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 8.6;
+      overflow: hidden;
+      border: 1px solid var(--surface);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      margin-bottom: 14px;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .lp-card__thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.4s ease-out;
+    }
+    .lp-card:hover .lp-card__thumb {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+      border-color: #dcdcdc;
+    }
+    .lp-card:hover .lp-card__thumb img { transform: scale(1.04); }
+    .lp-card__title {
+      display: block;
+      font-size: 17px; font-weight: 600; line-height: 1.6;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .lp-card:hover .lp-card__title { color: var(--primary-deep); }
+
+    /* ---------- バナー一覧 ---------- */
+    .bnr-grid {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 24px;
+    }
+    .bnr-item { margin: 0; }
+    /* 縦横比がばらばらなので、正方形の枠に収めて一覧の見え方を揃える */
+    .bnr-card {
+      display: block;
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 0;
+      background: none;
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+    .bnr-item__frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      padding: 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .bnr-card:hover .bnr-item__frame {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+      border-color: #dcdcdc;
+    }
+    .bnr-item__frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 2px;
+      transition: transform 0.4s ease-out;
+    }
+    .bnr-card:hover .bnr-item__frame img { transform: scale(1.04); }
+    .bnr-item__memo {
+      font-size: 14px; line-height: 1.3;
+      color: var(--text-mute);
+      margin: 0;
+    }
+
+    /* ---------- モーダル ---------- */
+    /* モーダル表示中は背面ページを固定する。<dialog> は背面の操作を塞ぐが
+       スクロールまでは止めない。overflow:hidden だけでは効かないので、
+       body を position:fixed で固定し、位置は JS が top で保持する */
+    body.is-modal-open {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .lp-modal {
+      /* LPの書き出し原寸が800pxなので、それ以上に広げても粗くなるだけ */
+      width: min(800px, 92vw);
+      max-height: 88vh;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius);
+      background: #fff;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .lp-modal::backdrop { background: rgba(20, 24, 32, 0.72); }
+    .lp-modal__head {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      padding: 16px 24px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+    }
+    /* 画像の周囲に余白を持たせる */
+    .lp-modal__figure {
+      padding: 0 24px 24px;
+    }
+    .lp-modal__close {
+      flex-shrink: 0;
+      font-family: var(--font-en);
+      font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+      padding: 8px 16px;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--border-ui);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .lp-modal__close:hover {
+      color: #fff;
+      background: var(--text);
+      border-color: var(--text);
+    }
+    .lp-modal__img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--surface);
+      border-radius: 2px;
+    }
+    /* バナーは原寸が333px〜1200pxとばらばら。引き伸ばして粗くせず、
+       はみ出しもさせないよう、原寸を上限に枠内へ収める */
+    .lp-modal--fit { width: min(800px, 92vw); }
+    .lp-modal--fit .lp-modal__img {
+      width: auto;
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .case-lead { font-size: 16px; margin: 44px 0 40px; }
+      .lp-grid { grid-template-columns: 1fr; gap: 28px; }
+      .bnr-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+      .lp-modal { width: 94vw; max-height: 86vh; }
+      /* 上の .lp-modal と同じ詳細度なので、ここでも指定し直さないと上書きされる */
+      .lp-modal--fit { width: min(800px, 94vw); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a class="site-logo" href="index.html" aria-label="YAMATOYA Portfolio ホームへ">
+        <span class="site-logo__name">YAMATOYA</span>
+        <span class="site-logo__site">Portfolio</span>
+      </a>
+      <nav class="site-nav" aria-label="グローバルナビゲーション">
+        <a href="index.html">制作事例</a>
+        <a href="about.html">プロフィール</a>
+      </nav>
+      <button class="hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+        <span class="hamburger__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer__close" type="button" aria-label="メニューを閉じる">
+      <span class="drawer__close-text">Close</span>
+      <span class="drawer__close-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="drawer__nav" aria-label="モバイルナビゲーション">
+      <a href="index.html">制作事例</a>
+      <a href="about.html">プロフィール</a>
+    </nav>
+  </aside>
+
+  <main id="main">
+
+  <div class="case-layout">
+    <article class="case">
+      <h1 class="case-intro__title u-visually-hidden">販促・プロモーション用クリエイティブ一覧</h1>
+
+      <p class="case-lead">広告代理店を経由して担当した、販促・プロモーション用のクリエイティブをまとめています。いずれもデザインを担当した案件です。1件ずつ個別の事例として扱うには粒度が小さいものを、まとめて掲載しています。</p>
+
+      <!-- LP一覧 -->
+      <section class="section" id="lp">
+        <header class="section__head">
+          <h2 class="section__heading">販促・プロモーションLP</h2>
+        </header>
+        <p class="section__lead">サムネイルを選ぶと、ページ全体を表示します。</p>
+
+        <ul class="lp-grid">
+          <li>
+            <button class="lp-card" type="button"
+                    data-full="assets/case14-lp01-full.jpg"
+                    data-alt="メルマガ登録キャンペーンLPの全体。ファーストビューの応募訴求から、キャンペーン概要、メールマガジンの紹介、応募要項までの構成">
+              <span class="lp-card__thumb"><img src="assets/case14-lp01.jpg" alt="" loading="lazy" decoding="async" /></span>
+              <span class="lp-card__title">NTTドコモビジネス／メルマガ登録キャンペーンLP</span>
+            </button>
+          </li>
+          <li>
+            <button class="lp-card" type="button"
+                    data-full="assets/case14-lp02-full.jpg"
+                    data-alt="クラウドERP導入支援サービスLPの全体。課題提起から導入メリット、サポート体制までの構成">
+              <span class="lp-card__thumb"><img src="assets/case14-lp02.jpg" alt="" loading="lazy" decoding="async" /></span>
+              <span class="lp-card__title">Clover Plus／クラウドERP導入支援のサービスLP</span>
+            </button>
+          </li>
+          <li>
+            <button class="lp-card" type="button"
+                    data-full="assets/case14-lp03-full.jpg"
+                    data-alt="海外拠点管理に特化したクラウドERPのサービスLPの全体。導入企業ロゴから機能紹介までの構成">
+              <span class="lp-card__thumb"><img src="assets/case14-lp03.jpg" alt="" loading="lazy" decoding="async" /></span>
+              <span class="lp-card__title">shearwater japan／クラウドERPのサービスLP</span>
+            </button>
+          </li>
+          <li>
+            <button class="lp-card" type="button"
+                    data-full="assets/case14-lp04-full.jpg"
+                    data-alt="タイツのスタイル提案コンテンツの全体。デニール別の比較とカラー別のコーディネート提案の構成">
+              <span class="lp-card__thumb"><img src="assets/case14-lp04.jpg" alt="" loading="lazy" decoding="async" /></span>
+              <span class="lp-card__title">Tabio／スタイルアドバイザー（タイツ特集）</span>
+            </button>
+          </li>
+          <li>
+            <button class="lp-card" type="button"
+                    data-full="assets/case14-lp05-full.jpg"
+                    data-alt="メガネの選び方を案内するコンテンツの全体。カウンセリングの流れと店内の様子を紹介する構成">
+              <span class="lp-card__thumb"><img src="assets/case14-lp05.jpg" alt="" loading="lazy" decoding="async" /></span>
+              <span class="lp-card__title">メガネの田中／メガネの選び方コンテンツ</span>
+            </button>
+          </li>
+          <li>
+            <button class="lp-card" type="button"
+                    data-full="assets/case14-lp06-full.jpg"
+                    data-alt="再生医療クリニックのサービス紹介LPの全体。信頼感と先進性を両立させたデザイン">
+              <span class="lp-card__thumb"><img src="assets/case14-lp06.jpg" alt="" loading="lazy" decoding="async" /></span>
+              <span class="lp-card__title">再生医療クリニック／サービス紹介LP</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- バナー一覧 -->
+      <section class="section" id="banner">
+        <header class="section__head">
+          <h2 class="section__heading">バナー・キャンペーンクリエイティブ</h2>
+        </header>
+        <ul class="bnr-grid">
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr01.jpg"
+                    data-alt="ブテナロック20周年記念キャンペーンの当選画面。商品写真と特長3点を掲載"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr01.jpg" alt="ブテナロック20周年記念キャンペーンの当選画面。商品写真と特長3点を掲載" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">ブテナロック／20周年記念キャンペーンバナー</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr02.jpg"
+                    data-alt="FUJI DREAM AIRLINESの導入事例バナー。リアルイベント30回分の成果、月間10万円のコスト減、公式LINE登録2.6万人を掲載"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr02.jpg" alt="FUJI DREAM AIRLINESの導入事例バナー。リアルイベント30回分の成果、月間10万円のコスト減、公式LINE登録2.6万人を掲載" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">FUJI DREAM AIRLINES／導入事例バナー</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr03.jpg"
+                    data-alt="クロワッサンの新機能「デザインカスタマイズ機能が新登場」を告知するプレスリリース用バナー"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr03.jpg" alt="クロワッサンの新機能「デザインカスタマイズ機能が新登場」を告知するプレスリリース用バナー" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">クロワッサン／新機能のプレスリリース用バナー</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr04.jpg"
+                    data-alt="クロワッサン活用でZ世代接点を拡大、という導入事例インタビューのブログサムネイルバナー"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr04.jpg" alt="クロワッサン活用でZ世代接点を拡大、という導入事例インタビューのブログサムネイルバナー" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">クロワッサン／導入事例インタビューのブログサムネイル</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr05.jpg"
+                    data-alt="東京2025デフリンピック開幕100日前イベント「Days To Go!」の告知バナー"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr05.jpg" alt="東京2025デフリンピック開幕100日前イベント「Days To Go!」の告知バナー" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">東京2025デフリンピック／開幕100日前イベントの告知バナー</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr06.jpg"
+                    data-alt="デフリンピックや手話を学ぶ特別授業の告知バナー。アンバサダーと選手の写真を掲載"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr06.jpg" alt="デフリンピックや手話を学ぶ特別授業の告知バナー。アンバサダーと選手の写真を掲載" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">東京2025デフリンピック／イベント告知バナー</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr07.jpg"
+                    data-alt="NTT西日本 elganaの、社内コミュニケーション課題を訴求するバナー"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr07.jpg" alt="NTT西日本 elganaの、社内コミュニケーション課題を訴求するバナー" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">NTT西日本 elgana／広告用バナー</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr08.jpg"
+                    data-alt="東証TOKYO PRO Market上場、事業拡大につき採用強化中と伝えるリクルートバナー"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr08.jpg" alt="東証TOKYO PRO Market上場、事業拡大につき採用強化中と伝えるリクルートバナー" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">ライフクリエイト／サイト掲載用のリクルートバナー</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr09.jpg"
+                    data-alt="ハンズクラフト久留米上津BP店のグランドオープンを告知する動画広告用バナー"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr09.jpg" alt="ハンズクラフト久留米上津BP店のグランドオープンを告知する動画広告用バナー" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">ハンズクラフト／店舗グランドオープンのYouTube広告用バナー</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr10.jpg"
+                    data-alt="6分割のLINEリッチメニュー。オンラインサイト、店舗案内、問い合わせ、カメラ起動、Q&amp;Aへの導線"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr10.jpg" alt="6分割のLINEリッチメニュー。オンラインサイト、店舗案内、問い合わせ、カメラ起動、Q&amp;Aへの導線" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">エコプラス／LINEリッチメニュー</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr11.jpg"
+                    data-alt="LINE友だち追加を促すバナー。無料見積もり・相談の訴求"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr11.jpg" alt="LINE友だち追加を促すバナー。無料見積もり・相談の訴求" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">エコプラス／LINE友だち追加の訴求バナー</p>
+          </li>
+          <li class="bnr-item">
+            <button class="bnr-card" type="button"
+                    data-full="assets/case14-bnr12.jpg"
+                    data-alt="ウイスキーコレクションの訴求バナー"
+                    data-fit="1">
+              <span class="bnr-item__frame"><img src="assets/case14-bnr12.jpg" alt="ウイスキーコレクションの訴求バナー" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="bnr-item__memo">エコプラス／サイト掲載用特集ページ誘導バナー</p>
+          </li>
+        </ul>
+      </section>
+
+    </article>
+  </div>
+
+  <!-- LP全体表示用モーダル -->
+  <dialog class="lp-modal" id="lpModal" aria-label="作例の拡大表示">
+    <div class="lp-modal__head">
+      <button class="lp-modal__close" type="button" id="lpModalClose">Close</button>
+    </div>
+    <div class="lp-modal__figure">
+      <img class="lp-modal__img" id="lpModalImg" alt="" />
+    </div>
+  </dialog>
+
+  <nav class="case-nav" aria-label="制作事例ナビゲーション">
+    <a class="case-nav__btn" href="case-13.html">← Prev</a>
+    <a class="case-nav__btn case-nav__btn--center" href="index.html">All Works</a>
+  </nav>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer__inner">
+      <p class="page-top"><a class="page-top__link" href="#top">TOP</a></p>
+      <small>© 2026 YAMATOYA. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="assets/scripts.js?v=202608161049" defer></script>
+  <script>
+    // LPサムネ → モーダルで全体表示。
+    // <dialog> を使うことで Esc・フォーカス管理・背面の不活性化はブラウザ任せにする。
+    (function () {
+      var modal = document.getElementById('lpModal');
+      if (!modal || typeof modal.showModal !== 'function') return;
+
+      var img = document.getElementById('lpModalImg');
+
+      document.querySelectorAll('.lp-card, .bnr-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          img.alt = card.dataset.alt || '';
+          // バナーは原寸が小さいので引き伸ばさず、一定の枠に収める
+          modal.classList.toggle('lp-modal--fit', card.dataset.fit === '1');
+          img.src = card.dataset.full;   // クリックされて初めて読み込む
+          modal.scrollTop = 0;
+          lockBackground();
+          modal.showModal();
+        });
+      });
+
+      // 背面固定。スクロール位置を保持し、スクロールバーが消えるぶんの横ズレも打ち消す
+      var savedScrollY = 0;
+      function lockBackground() {
+        savedScrollY = window.scrollY;
+        var gap = window.innerWidth - document.documentElement.clientWidth;
+        if (gap > 0) document.body.style.paddingRight = gap + 'px';
+        document.body.style.top = (-savedScrollY) + 'px';
+        document.body.classList.add('is-modal-open');
+      }
+      // 何度呼ばれても安全にしておく
+      function unlockBackground() {
+        if (!document.body.classList.contains('is-modal-open')) return;
+        document.body.classList.remove('is-modal-open');
+        document.body.style.paddingRight = '';
+        document.body.style.top = '';
+        window.scrollTo(0, savedScrollY);
+      }
+
+      // close イベントは環境によって発火しないことがあり、それに頼ると
+      // 背面固定が解除されずスクロールできなくなる。閉じる経路ごとに明示的に呼ぶ
+      function closeModal() {
+        modal.close();
+        unlockBackground();
+      }
+      modal.addEventListener('close', unlockBackground);   // 念のため
+
+      document.getElementById('lpModalClose').addEventListener('click', closeModal);
+
+      // 背景（::backdrop）のクリックで閉じる
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      // Esc で閉じる。<dialog> の既定動作も環境によって効かないため明示的に受ける
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.open) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>

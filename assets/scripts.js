@@ -12,13 +12,31 @@
   const drawer = document.getElementById('drawer');
   const closeBtn = document.querySelector('.drawer__close');
   if (!hamburger || !drawer) return;
+
+  let lastFocused = null;
+
   function setOpen(open) {
+    if (open) {
+      lastFocused = document.activeElement;
+    } else if (drawer.contains(document.activeElement)) {
+      // visibility:hidden が当たる前に退避させないと、フォーカスが body に落ちる
+      hamburger.focus();
+    }
+
     hamburger.classList.toggle('is-open', open);
     drawer.classList.toggle('is-open', open);
     hamburger.setAttribute('aria-expanded', String(open));
     drawer.setAttribute('aria-hidden', String(!open));
     hamburger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+
+    if (open && closeBtn) {
+      closeBtn.focus();
+    } else if (!open && lastFocused && document.contains(lastFocused)) {
+      lastFocused.focus();
+      lastFocused = null;
+    }
   }
+
   hamburger.addEventListener('click', function () {
     setOpen(!hamburger.classList.contains('is-open'));
   });
@@ -77,4 +95,25 @@
   });
 
   animateIn(); // 初回表示もフィルター時と同じ動きで揃える
+})();
+
+
+/* ---------- Page Top（スクロールすると右下に現れる） ---------- */
+(function () {
+  const el = document.querySelector('.page-top');
+  if (!el) return;
+
+  const SHOW_FROM = 300;   // これ以上スクロールしたら表示
+  let ticking = false;
+
+  function update() {
+    el.classList.toggle('is-visible', window.scrollY > SHOW_FROM);
+    ticking = false;
+  }
+  // scroll は高頻度で飛んでくるので rAF で間引く
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+
+  update();  // 再読み込みで途中位置から始まる場合に備えて初期判定
 })();

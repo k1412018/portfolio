@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="common.css?v=202608150147" />
+  <link rel="stylesheet" href="common.css?v=202608161049" />
 
   <style>
     /* =========================================================
@@ -83,8 +83,8 @@
       font-size: 14px; font-weight: 600; letter-spacing: 0.08em;
       padding: 8px 18px;
       background: transparent;
-      color: var(--text-mute);
-      border: 1px solid var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-ui);
       border-radius: var(--radius-pill);
       cursor: pointer;
       transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s ease;
@@ -216,6 +216,7 @@
   </style>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">本文へスキップ</a>
   <header class="site-header" role="banner">
     <div class="site-header__inner">
       <a href="index.html" class="site-logo" aria-label="YAMATOYA Portfolio ホームへ">
@@ -248,113 +249,131 @@
       <p class="hero__label">Works</p>
       <h1 class="hero__title" id="heroHeading">制作事例</h1>
       <p class="hero__lead">
-        制作会社でのディレクション・デザイン案件を中心に、医療・採用・EC・観光など幅広い業種の実績です。あわせて、AIを組み込んだ制作ワークフローの設計にも取り組んでいます。各事例では、課題と担当範囲、制作時の判断をあわせて記載しています。
+        制作会社でのディレクション・デザイン案件を中心に、医療・採用・EC・観光など幅広い業種の実績です。各事例では、課題と担当範囲、制作時の判断をあわせて記載しています。AIを制作に取り入れた取り組みは、ページ下部のnote記事にまとめています。
       </p>
     </section>
 
     <section class="works" aria-label="制作事例一覧">
       <div class="works__head">
         <p class="works__count" aria-live="polite">
-          <span class="works__count-num" id="worksCount">10</span>
-          <span> / 10 件</span>
+          <span class="works__count-num" id="worksCount">12</span>
+          <span> / 12 件</span>
         </p>
         <div class="works__filter" role="group" aria-label="タグで絞り込み">
           <button type="button" class="works__filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="works__filter-btn" data-filter="新規制作" aria-pressed="false">新規制作</button>
-          <button type="button" class="works__filter-btn" data-filter="リニューアル" aria-pressed="false">リニューアル</button>
-          <button type="button" class="works__filter-btn" data-filter="改善・運用" aria-pressed="false">改善・運用</button>
+          <button type="button" class="works__filter-btn" data-filter="サイト" aria-pressed="false">サイト</button>
+          <button type="button" class="works__filter-btn" data-filter="LP" aria-pressed="false">LP</button>
+          <button type="button" class="works__filter-btn" data-filter="バナー・図版" aria-pressed="false">バナー・図版</button>
         </div>
       </div>
 
       <ul class="works-list" id="worksList">
-        <li class="work-card" data-tags="リニューアル,改善・運用">
+        <li class="work-card" data-tags="サイト">
           <a href="case-01.html" class="work-card__link">
             <div class="work-card__thumb">
-              <img src="assets/case01.png" alt="医療・公的機関サイトの統合リニューアルのメインビジュアル" />
+              <img src="assets/case01.png" alt="地方独立行政法人 医療4サイトの統合リニューアルのサムネイル" />
             </div>
-            <p class="work-card__title">医療・公的機関サイトの統合リニューアル</p>
-            <p class="work-card__sub">医療・公的機関 ／ 300ページ超の大規模統合</p>
+            <p class="work-card__title">地方独立行政法人 医療4サイトの統合リニューアル</p>
+            <p class="work-card__sub">進行管理 ／ 構成 ／ デザイン ／ アクセシビリティ</p>
           </a>
         </li>
-        <li class="work-card" data-tags="新規制作">
-          <a href="case-02.html" class="work-card__link">
-            <div class="work-card__thumb">
-              <img src="assets/case02.png" alt="久留米かすり×子ども服 ブランドLPのサムネイル" />
-            </div>
-            <p class="work-card__title">久留米かすり×子ども服 ブランドLP</p>
-            <p class="work-card__sub">アパレル ／ ブランドLP</p>
-          </a>
-        </li>
-        <li class="work-card" data-tags="リニューアル,改善・運用">
-          <a href="case-03.html" class="work-card__link">
-            <div class="work-card__thumb">
-              <img src="assets/case03.png" alt="楽天市場 トップページ刷新のサムネイル" />
-            </div>
-            <p class="work-card__title">楽天市場 トップページ刷新</p>
-            <p class="work-card__sub">小売・EC ／ 楽天市場トップページ</p>
-          </a>
-        </li>
-        <li class="work-card" data-tags="新規制作">
-          <a href="case-04.html" class="work-card__link">
-            <div class="work-card__thumb">
-              <img src="assets/case04.png" alt="プランナー向け教材LPのサムネイル" />
-            </div>
-            <p class="work-card__title">プランナー向け教材LP</p>
-            <p class="work-card__sub">教育 ／ 教材LP</p>
-          </a>
-        </li>
-        <li class="work-card" data-tags="リニューアル">
-          <a href="case-05.html" class="work-card__link">
-            <div class="work-card__thumb">
-              <img src="assets/case05.png" alt="老舗鰻店「四代目菊川 中洲川端店」WEBサイトリニューアルのサムネイル" />
-            </div>
-            <p class="work-card__title">老舗鰻店の店舗WEBサイトリニューアル</p>
-            <p class="work-card__sub">飲食 ／ 店舗サイトリニューアル</p>
-          </a>
-        </li>
-        <li class="work-card" data-tags="リニューアル">
-          <a href="case-06.html" class="work-card__link">
-            <div class="work-card__thumb">
-              <img src="assets/case06.png" alt="春崎電気工事のコーポレート・採用サイトリニューアルのサムネイル" />
-            </div>
-            <p class="work-card__title">電気工事会社 コーポレート・採用サイトリニューアル</p>
-            <p class="work-card__sub">建設・電気工事 ／ コーポレート・採用サイト</p>
-          </a>
-        </li>
-        <li class="work-card" data-tags="新規制作">
-          <a href="case-07.html" class="work-card__link">
-            <div class="work-card__thumb">
-              <img src="assets/case07.png" alt="再生医療クリニックLPデザインのサムネイル" />
-            </div>
-            <p class="work-card__title">再生医療クリニックのLP</p>
-            <p class="work-card__sub">医療 ／ LP</p>
-          </a>
-        </li>
-        <li class="work-card" data-tags="新規制作">
-          <a href="case-09.html" class="work-card__link">
-            <div class="work-card__thumb">
-              <img src="assets/case09.png" alt="「さいかいCAMP」観光プロモーションサイトのサムネイル" />
-            </div>
-            <p class="work-card__title">「さいかいCAMP」観光プロモーションサイト</p>
-            <p class="work-card__sub">観光・自治体 ／ プロモーションサイト</p>
-          </a>
-        </li>
-        <li class="work-card" data-tags="新規制作">
+        <li class="work-card" data-tags="LP">
           <a href="case-10.html" class="work-card__link">
             <div class="work-card__thumb">
               <img src="assets/case10.png" alt="遺品整理サービス専用LP制作のサムネイル" />
             </div>
             <p class="work-card__title">遺品整理サービスのLP</p>
-            <p class="work-card__sub">生活サービス ／ LP</p>
+            <p class="work-card__sub">進行管理 ／ 構成 ／ デザイン</p>
           </a>
         </li>
-        <li class="work-card" data-tags="新規制作">
+        <li class="work-card" data-tags="バナー・図版">
+          <a href="case-13.html" class="work-card__link">
+            <div class="work-card__thumb">
+              <img src="assets/case13.png" alt="調剤薬局オウンドメディアの図版制作のサムネイル" />
+            </div>
+            <p class="work-card__title">調剤薬局オウンドメディアの図版制作</p>
+            <p class="work-card__sub">図版デザイン ／ イラスト発注ディレクション ／ レビュー・品質チェック</p>
+          </a>
+        </li>
+        <li class="work-card" data-tags="LP">
+          <a href="case-02.html" class="work-card__link">
+            <div class="work-card__thumb">
+              <img src="assets/case02.png" alt="久留米かすり×子ども服 ブランドLPのサムネイル" />
+            </div>
+            <p class="work-card__title">久留米かすり×子ども服 ブランドLP</p>
+            <p class="work-card__sub">進行管理 ／ 構成 ／ デザイン</p>
+          </a>
+        </li>
+        <li class="work-card" data-tags="LP">
+          <a href="case-04.html" class="work-card__link">
+            <div class="work-card__thumb">
+              <img src="assets/case04.png" alt="プランナー向け教材LPのサムネイル" />
+            </div>
+            <p class="work-card__title">プランナー向け教材LP</p>
+            <p class="work-card__sub">進行管理 ／ 構成 ／ ライティング ／ デザイン</p>
+          </a>
+        </li>
+        <li class="work-card" data-tags="サイト">
+          <a href="case-03.html" class="work-card__link">
+            <div class="work-card__thumb">
+              <img src="assets/case03.png" alt="楽天市場 トップページ刷新のサムネイル" />
+            </div>
+            <p class="work-card__title">楽天市場 トップページ刷新</p>
+            <p class="work-card__sub">進行管理 ／ 構成 ／ デザイン（サイト・バナー）</p>
+          </a>
+        </li>
+        <li class="work-card" data-tags="サイト">
+          <a href="case-05.html" class="work-card__link">
+            <div class="work-card__thumb">
+              <img src="assets/case05.png" alt="老舗鰻店の多言語対応サイトリニューアルのサムネイル" />
+            </div>
+            <p class="work-card__title">老舗鰻店の多言語対応サイトリニューアル</p>
+            <p class="work-card__sub">進行管理 ／ 構成 ／ ライティング ／ デザイン</p>
+          </a>
+        </li>
+        <li class="work-card" data-tags="LP">
+          <a href="case-12.html" class="work-card__link">
+            <div class="work-card__thumb">
+              <img src="assets/case12.png" alt="家電・家具の出張買取LP制作のサムネイル" />
+            </div>
+            <p class="work-card__title">家電・家具の出張買取LP</p>
+            <p class="work-card__sub">進行管理 ／ 構成 ／ デザイン ／ コーディング</p>
+          </a>
+        </li>
+        <li class="work-card" data-tags="サイト">
+          <a href="case-06.html" class="work-card__link">
+            <div class="work-card__thumb">
+              <img src="assets/case06.png" alt="電気工事会社 コーポレート・採用サイトリニューアルのサムネイル" />
+            </div>
+            <p class="work-card__title">電気工事会社 コーポレート・採用サイトリニューアル</p>
+            <p class="work-card__sub">進行管理 ／ 構成 ／ ライティング ／ デザイン</p>
+          </a>
+        </li>
+        <li class="work-card" data-tags="LP">
           <a href="case-11.html" class="work-card__link">
             <div class="work-card__thumb">
               <img src="assets/case11.png" alt="診断アプリ代理店募集LPデザインのサムネイル" />
             </div>
             <p class="work-card__title">診断アプリ代理店募集LP</p>
-            <p class="work-card__sub">IT・Webサービス ／ 代理店募集LP</p>
+            <p class="work-card__sub">構成 ／ デザイン（LP・バナー）</p>
+          </a>
+        </li>
+        <li class="work-card" data-tags="サイト">
+          <a href="case-09.html" class="work-card__link">
+            <div class="work-card__thumb">
+              <img src="assets/case09.png" alt="長崎県西海市「さいかいCAMP」観光プロモーションサイトのサムネイル" />
+            </div>
+            <p class="work-card__title">長崎県西海市「さいかいCAMP」観光プロモーションサイト</p>
+            <p class="work-card__sub">デザイン</p>
+          </a>
+        </li>
+        <li class="work-card" data-tags="LP,バナー・図版">
+          <a href="case-14.html" class="work-card__link">
+            <div class="work-card__thumb">
+              <img src="assets/case14.png" alt="販促・プロモーション用クリエイティブ一覧のサムネイル" />
+            </div>
+            <p class="work-card__title">販促・プロモーション用クリエイティブ一覧</p>
+            <p class="work-card__sub">デザイン</p>
           </a>
         </li>
       </ul>
@@ -381,10 +400,11 @@
 
   <footer class="site-footer" role="contentinfo">
     <div class="site-footer__inner">
+      <p class="page-top"><a class="page-top__link" href="#top">TOP</a></p>
       <small>© 2026 YAMATOYA. All rights reserved.</small>
     </div>
   </footer>
 
-  <script src="assets/scripts.js?v=202608150147" defer></script>
+  <script src="assets/scripts.js?v=202608161049" defer></script>
 </body>
 </html>
