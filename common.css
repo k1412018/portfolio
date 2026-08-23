@@ -28,7 +28,7 @@
   --border-dotted: #d8d8d8;
 
   --max-wide: 1200px;
-  --max-narrow: 880px; /* about.html は固有値 800px を自前で上書き */
+  --max-narrow: 880px;
   --radius: 4px;
   --radius-pill: 9999px;
   --shadow-card: 6px 6px 9px rgba(0, 0, 0, 0.06);
@@ -105,116 +105,6 @@ a:hover { color: var(--primary-deep); }
   color: var(--primary-deep); text-transform: uppercase;
   font-weight: 500;
 }
-.site-nav { display: flex; gap: 28px; }
-.site-nav a {
-  position: relative;
-  font-size: 16px; font-weight: 500; letter-spacing: 0.06em;
-  color: var(--text);
-}
-/* ホバーで左から伸びる下線。現在ページは下線を出さない
-   （ヘッダーのborder-bottomと近接して二重線に見えるため、現在地は文字色で示す） */
-.site-nav a::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: -6px;
-  height: 2px;
-  background: var(--primary);
-  border-radius: 100vmax;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
-}
-.site-nav a:hover::after { transform: scaleX(1); }
-/* 現在地は色だけで示さない（1.4.1）。ヘッダーのborder-bottomと
-   二重線に見えるのを避けるため、下線ではなく太字＋ドットで示す */
-.site-nav a[aria-current="page"] {
-  color: var(--primary-deep);
-  font-weight: 700;
-}
-.site-nav a[aria-current="page"]::before {
-  content: "";
-  display: inline-block;
-  width: 5px; height: 5px;
-  margin-right: 7px;
-  vertical-align: 1px;
-  border-radius: 50%;
-  background: var(--primary);
-}
-.drawer__nav a[aria-current="page"] {
-  color: var(--primary-deep);
-  font-weight: 700;
-}
-.site-nav a:hover { color: var(--primary-deep); }
-
-/* ---------- Hamburger (3本→2本 / 同一位置・同一サイズで遷移) ---------- */
-.hamburger {
-  display: none;
-  position: relative;
-  z-index: 70; /* drawer (60) より上に出して、開閉中も同じ場所にとどめる */
-  width: 44px; height: 44px;
-  background: transparent; border: 0; cursor: pointer; padding: 0;
-  align-items: center; justify-content: center;
-}
-.hamburger__bar {
-  position: relative; display: block;
-  width: 22px; height: 2px;
-  background: var(--text);
-  transition: opacity 0.2s;
-}
-.hamburger__bar::before,
-.hamburger__bar::after {
-  content: ""; position: absolute; left: 0; top: 0;
-  width: 22px; height: 2px;
-  background: var(--text);
-  transition: transform 0.25s;
-}
-.hamburger__bar::before { transform: translateY(-7px); }
-.hamburger__bar::after { transform: translateY(7px); }
-.hamburger.is-open .hamburger__bar { opacity: 0; }
-.hamburger.is-open .hamburger__bar::before { transform: translateY(0) rotate(45deg); }
-.hamburger.is-open .hamburger__bar::after { transform: translateY(0) rotate(-45deg); }
-
-/* ---------- Drawer ---------- */
-.drawer {
-  position: fixed; top: 0; right: 0;
-  width: min(320px, 80vw); height: 100dvh;
-  background: var(--bg);
-  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.08);
-  padding: 28px 28px 32px;
-  z-index: 60;
-  transform: translateX(100%);
-  transition: transform 0.25s ease-out;
-  visibility: hidden;
-  display: flex; flex-direction: column;
-}
-.drawer.is-open { transform: translateX(0); visibility: visible; }
-.drawer__close {
-  align-self: flex-end;
-  display: inline-flex; align-items: center; gap: 8px;
-  background: transparent; border: 0; padding: 0;
-  margin-bottom: 32px; cursor: pointer; color: var(--text);
-  min-width: 44px; min-height: 44px; justify-content: flex-end;
-}
-.drawer__close-icon { width: 18px; height: 18px; position: relative; }
-.drawer__close-icon::before,
-.drawer__close-icon::after {
-  content: ""; position: absolute; top: 50%; left: 0;
-  width: 18px; height: 1px; background: var(--text);
-}
-.drawer__close-icon::before { transform: rotate(45deg); }
-.drawer__close-icon::after { transform: rotate(-45deg); }
-.drawer__close-text {
-  font-family: var(--font-en);
-  font-size: 13px; font-weight: 500; letter-spacing: 0.16em;
-  color: var(--text-mute); text-transform: uppercase;
-}
-.drawer__nav { display: flex; flex-direction: column; }
-.drawer__nav a {
-  font-size: 17px; font-weight: 500; letter-spacing: 0.04em;
-  color: var(--text);
-  padding: 18px 4px;
-  border-bottom: 1px solid var(--surface);
-}
-
 /* ---------- Footer ---------- */
 /* コピーライトのみ・中央揃え。線を増やさないため罫線は引かない */
 .site-footer {
@@ -233,7 +123,7 @@ a:hover { color: var(--primary-deep); }
 }
 
 /* ---------- note記事への外部導線（カード全体が1つのリンク）----------
-   index.html / about.html で共用。配置と外側の余白だけ各ページ側で持つ。
+   配置と外側の余白だけ各ページ側で持つ。
    ------------------------------------------------------------------ */
 .note-cta {
   display: flex;
@@ -319,8 +209,6 @@ a:hover { color: var(--primary-deep); }
 /* ---------- Responsive（外殻の共通分のみ）---------- */
 @media (max-width: 768px) {
   .site-header__inner { padding: 16px 20px; }
-  .site-nav { display: none; }
-  .hamburger { display: inline-flex; }
   /* 右下のページトップ（50px＋下10px）にコピーライトが潜り込むので、
      下端にボタンぶんの逃げを作る */
   .site-footer__inner { padding: 32px 20px 88px; }

@@ -1,50 +1,9 @@
 /* =========================================================
    共通スクリプト（全ページで読み込み）
-   - ハンバーガー / ドロワー（全ページ共通）
    - 制作事例フィルター（index.html のみで発火）
-   どちらも対象要素がなければ early return するので、
+   対象要素がなければ early return するので、
    全ページで safe に読み込める。
    ========================================================= */
-
-/* ---------- Hamburger / Drawer ---------- */
-(function () {
-  const hamburger = document.querySelector('.hamburger');
-  const drawer = document.getElementById('drawer');
-  const closeBtn = document.querySelector('.drawer__close');
-  if (!hamburger || !drawer) return;
-
-  let lastFocused = null;
-
-  function setOpen(open) {
-    if (open) {
-      lastFocused = document.activeElement;
-    } else if (drawer.contains(document.activeElement)) {
-      // visibility:hidden が当たる前に退避させないと、フォーカスが body に落ちる
-      hamburger.focus();
-    }
-
-    hamburger.classList.toggle('is-open', open);
-    drawer.classList.toggle('is-open', open);
-    hamburger.setAttribute('aria-expanded', String(open));
-    drawer.setAttribute('aria-hidden', String(!open));
-    hamburger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-
-    if (open && closeBtn) {
-      closeBtn.focus();
-    } else if (!open && lastFocused && document.contains(lastFocused)) {
-      lastFocused.focus();
-      lastFocused = null;
-    }
-  }
-
-  hamburger.addEventListener('click', function () {
-    setOpen(!hamburger.classList.contains('is-open'));
-  });
-  if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
-  });
-})();
 
 /* ---------- Works Filter (index.html) ---------- */
 (function () {
